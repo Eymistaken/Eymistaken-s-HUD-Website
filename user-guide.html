@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="page-user-guide">
@@ -82,7 +82,7 @@
 <h1 class="page-title">User Guide</h1>
 <p class="page-lede">Everything is drawn client-side, placed exactly where you want it, and stored in a single config file you can share as a line of text. Press <kbd>Right Shift</kbd> in game to start.</p>
 <p class="page-meta">Looking for a specific setting, its default or its range? That is the <a href="full-guide.html">Full Guide</a>.</p>
-<p class="written-for">Written for 1.2.5</p>
+<p class="written-for">Written for 1.2.6</p>
 
 <section class="doc-section" aria-labelledby="editor" data-keywords="hud editor right shift drag drop move snap grid scale scroll arrow keys multi select marquee layout">
 <h2 id="editor">The layout editor</h2>
@@ -325,7 +325,7 @@
 <p>Export Code packs your whole setup into a single line starting with <code>EYMHUD1-</code> and copies it to your clipboard. Import Code reads one back. The Keystrokes Designer has its own EXPORT and IMPORT for the keystrokes look on its own. Where it sits on your screen is left out on purpose: that corner is yours, not the sender's.</p>
 <ul>
 <li>Imports are fully validated before anything is applied. A full-config import saves your current setup as a timestamped backup first; a keystrokes import is a single <kbd>Ctrl</kbd> <kbd>Z</kbd> in the designer.</li>
-<li>Codes from other versions still work, and the status line says which version a code came from. Codes from 1.2.2 or earlier have their key numbers translated to 26.3's on the way in. Older builds refuse codes they cannot read in full rather than import half of one.</li>
+<li>Codes from other versions still work, and the status line says which version a code came from. Key numbers are translated into your version's on the way in, so a code made on 26.3 brings the right keys to 1.21.11 and back. Older builds refuse codes they cannot read in full rather than import half of one.</li>
 <li>A code from someone running an addon module you do not have imports fine. Their settings for it ride along untouched, and the reverse holds too.</li>
 </ul>
 
@@ -352,6 +352,6 @@
 </div>
 
 <p class="visually-hidden" id="live-status" aria-live="polite"></p>
-<script src="js/scripts.js?v=9"></script>
+<script src="js/scripts.js?v=10"></script>
 </body>
 </html>

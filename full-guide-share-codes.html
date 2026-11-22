@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="page-guide">
@@ -117,7 +117,7 @@
 <h2 id="code-limits">Limits and errors</h2>
 <p>A code is a string from a stranger, so every step of reading one is bounded: 64 KB of text at most, 512 KB once unpacked, and a hard stop before anything larger is allocated. A malformed or oversized code is rejected outright, and nothing is partly applied.</p>
 <table class="t"><tbody><tr><th scope="row" class="w-term">Not a valid share code</th><td class="d">The text is malformed, too large, or was made by a newer version of the mod than yours.</td></tr><tr><th scope="row">No valid code in clipboard</th><td class="d">You pressed Import with an empty field and nothing usable on the clipboard.</td></tr><tr><th scope="row">That's a keystrokes code</th><td class="d">Right code, wrong screen: take it to the Designer.</td></tr><tr><th scope="row">That's a config code</th><td class="d">The mirror image: take it to the HUD editor.</td></tr><tr><th scope="row">Imported from v1.2.0</th><td class="d">It worked, but the code came from a different version of the mod. Worth a glance to check nothing looks off.</td></tr></tbody></table>
-<div class="note" role="note"><p><strong>Codes from older versions still import.</strong> Keystrokes codes made before 1.2.1 carry no look of their own and arrive wearing your design. Codes exported from 1.2.1 on are refused by earlier builds, so someone still on 1.2.0 needs to update before your layout reaches them.</p><p class="muted">1.2.3 drew the same line again, for a different reason. Minecraft 26.3 renumbered keys and mouse buttons, so a code written by 1.2.2 or earlier has its key numbers translated on the way in, while a 1.2.3 code is refused outright by older builds rather than applied to the wrong keys.</p></div>
+<div class="note" role="note"><p><strong>Codes from older versions still import.</strong> Keystrokes codes made before 1.2.1 carry no look of their own and arrive wearing your design. Codes exported from 1.2.1 on are refused by earlier builds, so someone still on 1.2.0 needs to update before your layout reaches them.</p><p class="muted">1.2.3 drew the same line again, for a different reason. Minecraft 26.3 renumbered keys and mouse buttons, so a code written by 1.2.2 or earlier has its key numbers translated on the way in, while a 1.2.3 code is refused outright by older builds rather than applied to the wrong keys. Since 1.2.6 a code also crosses between the jars for 26.3, 26.1 to 26.2 and 1.21.x with the right keys, each one translating the key numbers into its own game's on the way in.</p></div>
 </section>
 <nav class="pager" aria-label="Pages">
 <a class="pager__prev" href="full-guide-presets.html"><span class="pager__label">Previous</span><span class="pager__title">Presets and server configs</span></a>
@@ -137,6 +137,6 @@
 </div>
 
 <p class="visually-hidden" id="live-status" aria-live="polite"></p>
-<script src="js/scripts.js?v=9"></script>
+<script src="js/scripts.js?v=10"></script>
 </body>
 </html>

@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API changes by version, API Guide</title>
-<meta name="description" content="Every change to the Eymistaken&#x27;s HUD plugin API, release by release, from 1.1.0 to 1.2.5.">
+<meta name="description" content="Every change to the Eymistaken&#x27;s HUD plugin API, release by release, from 1.1.0 to 1.2.6.">
 <link rel="canonical" href="https://eymistaken.github.io/Eymistaken-s-HUD-Website/api-guide-changes.html">
 <meta name="theme-color" content="#F6F6F3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eymistaken's HUD">
 <meta property="og:title" content="API changes by version, API Guide">
-<meta property="og:description" content="Every change to the Eymistaken&#x27;s HUD plugin API, release by release, from 1.1.0 to 1.2.5.">
+<meta property="og:description" content="Every change to the Eymistaken&#x27;s HUD plugin API, release by release, from 1.1.0 to 1.2.6.">
 <meta property="og:url" content="https://eymistaken.github.io/Eymistaken-s-HUD-Website/api-guide-changes.html">
 <meta property="og:image" content="https://eymistaken.github.io/Eymistaken-s-HUD-Website/assets/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="API changes by version, API Guide">
-<meta name="twitter:description" content="Every change to the Eymistaken&#x27;s HUD plugin API, release by release, from 1.1.0 to 1.2.5.">
+<meta name="twitter:description" content="Every change to the Eymistaken&#x27;s HUD plugin API, release by release, from 1.1.0 to 1.2.6.">
 <meta name="twitter:image" content="https://eymistaken.github.io/Eymistaken-s-HUD-Website/assets/hero.jpg">
 <link rel="icon" href="assets/icon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="page-guide">
@@ -98,9 +98,13 @@
 </div>
 </div>
 </aside>
-<main class="guide__main" id="main" data-guide-label="API Guide" data-keywords="api changes changelog versions release history compatibility backwards compatible 1.2.5 1.2.4 1.2.3 1.2.2 1.2.1 1.2.0 1.1.1 1.1.0 eymhudfonts">
+<main class="guide__main" id="main" data-guide-label="API Guide" data-keywords="api changes changelog versions release history compatibility backwards compatible 1.2.6 1.2.5 1.2.4 1.2.3 1.2.2 1.2.1 1.2.0 1.1.1 1.1.0 eymhudfonts">
 <h1 class="page-title">API changes by version</h1>
 <p class="page-lede">What changed in the API in each release, newest first. Every change since the API first shipped in 1.1.0 has been additive, so an addon built against an older release keeps running on a newer one.</p>
+<section class="doc-section" aria-labelledby="v1-2-6">
+<h2 id="v1-2-6">1.2.6</h2>
+<p>No API changes. The mod now builds for three ranges of Minecraft versions, and the API comes with each jar. The main JitPack line is still the 26.3 jar; the jars for 26.1 to 26.2 and for 1.21.9 to 1.21.11 are published beside it under classifiers named after their range. The 1.21.x jar is remapped, so it goes through <code>modImplementation</code>, and its drawing class is <code>GuiGraphics</code>. <a href="api-guide.html#other-versions">Other Minecraft versions</a> has the lines to add.</p>
+</section>
 <section class="doc-section" aria-labelledby="v1-2-5">
 <h2 id="v1-2-5">1.2.5</h2>
 <ul><li><code>ActionSetting</code> has a new constructor, <code>ActionSetting(String label, int color, Runnable action)</code>, which tints the row's label in the HUD editor's context menu with an ARGB color; <code>0</code> keeps the default. Use it to mark a row that opens something rather than changing a value.</li><li><code>HudModule.drawText</code> and <code>textWidth</code> always use the vanilla font, now that the bundled HUD fonts are gone.</li><li><code>EymHudFonts</code> stays in place, deprecated, with every method answering vanilla, so addons that call it keep running.</li></ul>
@@ -142,6 +146,7 @@
 <div class="guide__sticky">
 <p class="rail-label">On this page</p>
 <ul class="rail-list" data-spy>
+<li><a href="#v1-2-6">1.2.6</a></li>
 <li><a href="#v1-2-5">1.2.5</a></li>
 <li><a href="#v1-2-4">1.2.4</a></li>
 <li><a href="#v1-2-3">1.2.3</a></li>
@@ -161,6 +166,6 @@
 </div>
 
 <p class="visually-hidden" id="live-status" aria-live="polite"></p>
-<script src="js/scripts.js?v=9"></script>
+<script src="js/scripts.js?v=10"></script>
 </body>
 </html>

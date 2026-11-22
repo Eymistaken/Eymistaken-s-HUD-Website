@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="page-guide">
@@ -98,11 +98,11 @@
 </div>
 </div>
 </aside>
-<main class="guide__main" id="main" data-guide-label="API Guide" data-keywords="api plugin addon jitpack gradle dependency implementation modimplementation entrypoint fabric.mod.json register module quick start">
+<main class="guide__main" id="main" data-guide-label="API Guide" data-keywords="api plugin addon jitpack gradle dependency implementation modimplementation classifier 26.1 26.2 1.21 entrypoint fabric.mod.json register module quick start">
 <p class="page-eyebrow">Start here</p>
 <h1 class="page-title">Quick start</h1>
 <p class="page-lede">Three files take an empty Fabric mod to a module that is ticked and drawn alongside the built-in seven, with a page of its own in the settings screen. No core modification required.</p>
-<p class="page-meta">Written against Eymistaken's HUD 1.2.5 on Minecraft 26.3 and Java 25. Every public type lives in <code>com.eymistaken.simplecps.api</code>.</p>
+<p class="page-meta">Written against Eymistaken's HUD 1.2.6 on Minecraft 26.3 and Java 25. The same API ships in the jars for 26.1 to 26.2 and for 1.21.9 to 1.21.11: see <a href="#other-versions">other Minecraft versions</a>. Every public type lives in <code>com.eymistaken.simplecps.api</code>.</p>
 <div class="note page-intro-note" role="note"><p><strong>Safe to build on.</strong> Every hook added since the API first shipped in 1.1.0 comes with a default, so an addon compiled against an older release keeps running on a newer one.</p></div>
 <section class="doc-section" aria-labelledby="dep">
 <p class="step-label">Step 1</p>
@@ -125,8 +125,24 @@
     <span class="k">implementation</span>(<span class="s">"com.github.Eymistaken:Eymistaken-s-HUD:main-SNAPSHOT"</span>)
 }</code></pre></div>
 </div>
-<div class="note note--warn" role="note"><p><strong>implementation, not modImplementation.</strong> Minecraft 26.x ships unobfuscated and Loom no longer remaps mods, so the mod-specific configurations are gone and <code>modImplementation</code> fails with "configuration not found".</p></div>
+<div class="note note--warn" role="note"><p><strong>implementation, not modImplementation, on 26.x.</strong> Minecraft 26.x ships unobfuscated and Loom no longer remaps mods, so the mod-specific configurations are gone and <code>modImplementation</code> fails with "configuration not found". 1.21.x is the exception: it is still obfuscated, so there the jar goes through <code>modImplementation</code>, <a href="#other-versions">as below</a>.</p></div>
 <p class="small">To pin a fixed build, put a release version in place of <code>main-SNAPSHOT</code>, without the leading <code>v</code>; JitPack strips it from the tag. The <a href="https://github.com/Eymistaken/Eymistaken-s-HUD/releases/latest">latest release</a> says which one that is.</p>
+<h3 id="other-versions">Other Minecraft versions</h3>
+<p>The line above is the 26.3 jar. From 1.2.6 on, the jars for 26.1 to 26.2 and for 1.21.9 to 1.21.11 are published beside it, each under a classifier named after its range. The <code>@jar</code> keeps the 26.3 jar's dependencies out of your build.</p>
+<div class="code">
+<div class="code__head code__head--tabs"><div class="code__tabs" role="tablist" aria-label="Build script"><button class="code__tab" type="button" role="tab" id="dsl-tab-2" aria-controls="dsl-panel-2" aria-selected="true">build.gradle</button><button class="code__tab" type="button" role="tab" id="dsl-tab-3" aria-controls="dsl-panel-3" aria-selected="false" tabindex="-1">build.gradle.kts</button></div><button class="code__copy" type="button" aria-label="Copy build.gradle"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="4.5" width="8" height="8" rx="1.5"/><path d="M2.5 9.5h-1v-8h8v1"/></svg><span class="code__copy-label" aria-hidden="true">Copy</span></button></div>
+<div class="code__body" role="tabpanel" id="dsl-panel-2" aria-labelledby="dsl-tab-2"><pre><code><span class="c">// Minecraft 26.1 to 26.2</span>
+<span class="k">implementation</span> <span class="s">'com.github.Eymistaken:Eymistaken-s-HUD:1.2.6:26.1-26.2@jar'</span>
+
+<span class="c">// Minecraft 1.21.9 to 1.21.11, which is obfuscated, so Loom remaps the jar</span>
+<span class="k">modImplementation</span> <span class="s">'com.github.Eymistaken:Eymistaken-s-HUD:1.2.6:1.21.9-1.21.11@jar'</span></code></pre></div>
+<div class="code__body" role="tabpanel" id="dsl-panel-3" aria-labelledby="dsl-tab-3" hidden><pre><code><span class="c">// Minecraft 26.1 to 26.2</span>
+<span class="k">implementation</span>(<span class="s">"com.github.Eymistaken:Eymistaken-s-HUD:1.2.6:26.1-26.2@jar"</span>)
+
+<span class="c">// Minecraft 1.21.9 to 1.21.11, which is obfuscated, so Loom remaps the jar</span>
+<span class="k">modImplementation</span>(<span class="s">"com.github.Eymistaken:Eymistaken-s-HUD:1.2.6:1.21.9-1.21.11@jar"</span>)</code></pre></div>
+</div>
+<p>A 1.21.x addon builds with Java 21, and there the drawing class is called <code>GuiGraphics</code>: write <code>GuiGraphics</code> wherever the examples in this guide say <code>GuiGraphicsExtractor</code>. Everything else in the API is the same in all three jars.</p>
 </section>
 <section class="doc-section" aria-labelledby="module">
 <p class="step-label">Step 2</p>
@@ -238,6 +254,6 @@
 </div>
 
 <p class="visually-hidden" id="live-status" aria-live="polite"></p>
-<script src="js/scripts.js?v=9"></script>
+<script src="js/scripts.js?v=10"></script>
 </body>
 </html>
