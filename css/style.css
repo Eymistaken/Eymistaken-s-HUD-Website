@@ -1105,41 +1105,10 @@ input::placeholder { color: var(--placeholder); opacity: 1; }
 
 .store-row:last-child { border-bottom: 1px solid var(--rule-panel); }
 
-/* Each store's row is a box of light in the store's own color: strongest
-   at the left, under the logo, and fading as it crosses to the right end.
-   The light reaches a little past the row's rules above and below and
-   fades out there, so where two rows meet their colors cross over and
-   mix. All three lights sit in one layer under the rows (the list is the
-   stacking context), so a neighbor's light never covers a row's text and
-   the rules stay crisp on top. Its button takes the same color on hover. */
-.store-row--modrinth   { --brand: #1BD96A; --brand-ink: var(--ink); --glow: 27, 217, 106; }
-.store-row--curseforge { --brand: #F16436; --brand-ink: var(--ink); --glow: 241, 100, 54; }
-.store-row--github     { --brand: #6E7781; --brand-ink: #FFFFFF;    --glow: 110, 119, 129; }
-
-.store-rows { isolation: isolate; }
-
-.store-row { position: relative; }
-
-.store-row::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -30px;
-    bottom: -30px;
-    left: -20px;
-    right: -20px;
-    background: linear-gradient(to right,
-        rgba(var(--glow), 0) 0,
-        rgba(var(--glow), 0.36) 20px,
-        rgba(var(--glow), 0.26) 22%,
-        rgba(var(--glow), 0.15) 48%,
-        rgba(var(--glow), 0.07) 74%,
-        rgba(var(--glow), 0.02) 94%,
-        rgba(var(--glow), 0) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
-    pointer-events: none;
-}
+/* Each store's button takes the store's own color on hover. */
+.store-row--modrinth   { --brand: #1BD96A; --brand-ink: var(--ink); }
+.store-row--curseforge { --brand: #F16436; --brand-ink: var(--ink); }
+.store-row--github     { --brand: #6E7781; --brand-ink: #FFFFFF; }
 
 .store-row__logo {
     flex: none;
