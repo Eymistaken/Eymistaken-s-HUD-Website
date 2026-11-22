@@ -1105,10 +1105,76 @@ input::placeholder { color: var(--placeholder); opacity: 1; }
 
 .store-row:last-child { border-bottom: 1px solid var(--rule-panel); }
 
-.store-row > img {
+/* Each store's row is lit from under its logo in the store's own color,
+   and its button takes that color on hover. The light is a long, flat
+   ellipse centered on the logo: it fades out before the row's rules
+   above and below, and its left half is masked away from the row's edge
+   on, so it seems to come out from under the logo and stays inside the
+   row without anything being clipped (which would cut the buttons'
+   focus rings too). */
+.store-row--modrinth   { --brand: #1BD96A; --brand-ink: var(--ink); --glow: 27, 217, 106; }
+.store-row--curseforge { --brand: #F16436; --brand-ink: var(--ink); --glow: 241, 100, 54; }
+.store-row--github     { --brand: #6E7781; --brand-ink: #FFFFFF;    --glow: 110, 119, 129; }
+
+.store-row { isolation: isolate; }
+
+.store-row__logo {
+    position: relative;
     flex: none;
+    display: flex;
+}
+
+.store-row__logo img {
+    display: block;
     width: 36px;
     height: 36px;
+}
+
+.store-row__logo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: calc(2 * min(720px, 78vw));
+    height: 96px;
+    background:
+        radial-gradient(64px 46px at 50% 50%, rgba(var(--glow), 0.42), rgba(var(--glow), 0)),
+        radial-gradient(closest-side,
+            rgba(var(--glow), 0.30),
+            rgba(var(--glow), 0.15) 40%,
+            rgba(var(--glow), 0.05) 72%,
+            rgba(var(--glow), 0) 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 18px), #000 calc(50% + 6px));
+    mask-image: linear-gradient(to right, transparent calc(50% - 18px), #000 calc(50% + 6px));
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: store-glow 7s ease-in-out infinite alternate;
+}
+
+/* Once the text wraps under the logo, the logo sits 44 px below the rule
+   above it rather than in the middle of the row. */
+@media (max-width: 559px) {
+    .store-row__logo::before { height: 84px; }
+}
+
+.store-row--curseforge .store-row__logo::before { animation-delay: -2.3s; }
+.store-row--github .store-row__logo::before { animation-delay: -4.6s; }
+
+@keyframes store-glow {
+    from { transform: translate(-50%, -50%) scaleX(0.8); opacity: 0.7; }
+    to   { transform: translate(-50%, -50%) scaleX(1.06); opacity: 1; }
+}
+
+.store-row .btn {
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.store-row .btn:hover,
+.store-row .btn:focus-visible {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .store-row__text {
@@ -2141,5 +2207,7 @@ input::placeholder { color: var(--placeholder); opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
     .media__still,
     .site-header,
-    .side-toggle svg { transition: none; }
+    .side-toggle svg,
+    .store-row .btn { transition: none; }
+    .store-row__logo::before { animation: none; }
 }
