@@ -947,6 +947,7 @@ input::placeholder { color: var(--placeholder); opacity: 1; }
 .requirements {
     flex: 1 1 380px;
     min-width: 0;
+    container-type: inline-size;
     padding: 24px 26px;
     background: var(--panel);
     border: 1px solid var(--rule-panel);
@@ -1019,6 +1020,15 @@ input::placeholder { color: var(--placeholder); opacity: 1; }
     border-radius: 9px;
 }
 
+/* Four ranges fit in one row only on a wide panel; below that they go two by two rather
+   than clip the last one. */
+@container (max-width: 399px) {
+    .jar-picker__options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
 .jar-picker label {
     position: relative;
     flex: 1 1 auto;
@@ -1063,6 +1073,7 @@ input::placeholder { color: var(--placeholder); opacity: 1; }
     outline-offset: 1px;
 }
 
+.download-page:has(input[name="jar"][value="26.4"]:checked) [data-jar]:not([data-jar~="26.4"]),
 .download-page:has(input[name="jar"][value="26.3"]:checked) [data-jar]:not([data-jar~="26.3"]),
 .download-page:has(input[name="jar"][value="26.1-26.2"]:checked) [data-jar]:not([data-jar~="26.1-26.2"]),
 .download-page:has(input[name="jar"][value="1.21.9-1.21.11"]:checked) [data-jar]:not([data-jar~="1.21.9-1.21.11"]) {
